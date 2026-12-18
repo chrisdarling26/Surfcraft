@@ -1,4 +1,14 @@
+import { useEffect, useRef, useState } from "react"
+
 const asset = (name: string) => `/assets/${name}`
+const locationUrl = "https://www.google.com/maps/search/?api=1&query=Dublin%2C+Ireland"
+
+const homeLinks = [
+  { label: "How’s it work?", href: "#process" },
+  { label: "Gallery", href: "#gallery" },
+  { label: "Location", href: locationUrl, external: true },
+  { label: "Message me", href: "#contact" },
+]
 
 function Wordmark() {
   return (
@@ -8,11 +18,88 @@ function Wordmark() {
   )
 }
 
+function MobileNav() {
+  const [open, setOpen] = useState(false)
+  const navRef = useRef<HTMLElement>(null)
+  const toggleRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+
+    function dismissOutside(event: Event) {
+      if (event.target instanceof Node && !navRef.current?.contains(event.target)) {
+        setOpen(false)
+      }
+    }
+
+    function dismissOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false)
+        toggleRef.current?.focus()
+      }
+    }
+
+    document.addEventListener("pointerdown", dismissOutside)
+    document.addEventListener("focusin", dismissOutside)
+    document.addEventListener("keydown", dismissOnEscape)
+    return () => {
+      document.removeEventListener("pointerdown", dismissOutside)
+      document.removeEventListener("focusin", dismissOutside)
+      document.removeEventListener("keydown", dismissOnEscape)
+    }
+  }, [open])
+
+  return (
+    <nav
+      ref={navRef}
+      aria-label="Main navigation"
+      className="relative z-20 ml-auto mr-2 hidden [@media(max-width:900px)]:block"
+    >
+      <button
+        ref={toggleRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls="mobile-home-links"
+        onClick={() => setOpen(!open)}
+        className="flex min-h-11 items-center gap-2 rounded-full border border-[#214e3a] bg-white px-4 text-sm font-medium text-[#214e3a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#214e3a]"
+      >
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <path d={open ? "M6 6l12 12M18 6L6 18" : "M4 6h16M4 12h16M4 18h16"} />
+        </svg>
+        Menu
+      </button>
+      <ul
+        id="mobile-home-links"
+        hidden={!open}
+        className="absolute right-0 top-full mt-2 max-h-[calc(100dvh-112px)] w-48 overflow-auto rounded-2xl border border-[#214e3a]/25 bg-white p-1.5 text-[#214e3a] shadow-lg"
+      >
+        {homeLinks.map(({ label, href, external }) => (
+          <li key={href}>
+            <a
+              href={href}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noreferrer" : undefined}
+              onClick={() => {
+                setOpen(false)
+                if (external) toggleRef.current?.focus()
+              }}
+              className="flex min-h-11 items-center rounded-xl px-3 text-sm font-medium hover:bg-[#edf6ef] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#214e3a]"
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
 function Home() {
   return (
     <section className="home section" id="home">
       <header className="site-header">
         <Wordmark />
+        <MobileNav />
       </header>
 
       <div className="hero-photo">
@@ -35,7 +122,7 @@ function Home() {
         </a>
         <a
           className="location-link"
-          href="https://www.google.com/maps/search/?api=1&query=Dublin%2C+Ireland"
+          href={locationUrl}
           target="_blank"
           rel="noreferrer"
         >
@@ -51,10 +138,10 @@ function Home() {
             <img src={asset("2bf65.svg")} alt="" />
           </span>
         </a>
+        <a className="email-link" href="mailto:ask@surfcraft.ie">
+          ask@surfcraft.ie
+        </a>
       </div>
-      <a className="email-link" href="mailto:ask@surfcraft.ie">
-        ask@surfcraft.ie
-      </a>
     </section>
   )
 }
@@ -62,8 +149,8 @@ function Home() {
 function Process() {
   return (
     <section className="process section" id="process">
-      <Wordmark />
       <div className="process-card">
+        <Wordmark />
         <img className="process-bg" src={asset("07c1a.png")} alt="" />
         <div className="process-shade" />
         <div className="process-grid">
@@ -115,7 +202,7 @@ function Process() {
         <p className="process-note">
           important note: while the studio is a great place to hang out, build
           and experiment.... if you want a professionally made board, go to a
-          shaper. I learnt alot from{" "}
+          shaper. I learnt a lot from{" "}
           <a href="https://elleciel.com" target="_blank" rel="noreferrer">
             Elleciel.com
           </a>{" "}
@@ -132,20 +219,17 @@ function Process() {
           i’m in!
         </a>
       </div>
-      <a className="corner-message" href="#contact" aria-label="Send a message">
-        <img src={asset("383ea.svg")} alt="" />
-      </a>
     </section>
   )
 }
 
 const boards = [
-  ["000db.png", "Hand-shaped wooden surfboard"],
-  ["e8c29.png", "Pale wooden surfboard"],
-  ["a65da.png", "Surfboard with a blue center stripe"],
-  ["bed72.png", "Dark wood surfboard"],
-  ["4e7bb.png", "Light wood surfboard"],
-  ["82202.png", "Pink and wood surfboard"],
+  ["000db.png", "Hand-shaped wooden surfboard", "Aoife’s — 8'2″"],
+  ["e8c29.png", "Pale wooden surfboard", "Finn’s — 7'9″"],
+  ["a65da.png", "Surfboard with a blue center stripe", "Maya’s — 7'6″"],
+  ["bed72.png", "Dark wood surfboard", "Conor’s — 8'0″"],
+  ["4e7bb.png", "Light wood surfboard", "Niamh’s — 7'4″"],
+  ["82202.png", "Pink and wood surfboard", "Luca’s — 7'11″"],
 ]
 
 function Gallery() {
@@ -158,9 +242,12 @@ function Gallery() {
       <div className="gallery-content">
         <p>Find some inspiration from previous crafters.</p>
         <div className="board-grid">
-          {boards.map(([src, alt]) => (
+          {boards.map(([src, alt, caption]) => (
             <figure key={src}>
-              <img src={asset(src)} alt={alt} />
+              <div className="board-image">
+                <img src={asset(src)} alt={alt} />
+              </div>
+              <figcaption>{caption}</figcaption>
             </figure>
           ))}
         </div>
@@ -172,9 +259,6 @@ function Gallery() {
 function Contact() {
   return (
     <section className="contact section" id="contact">
-      <header className="site-header">
-        <Wordmark />
-      </header>
       <div className="contact-photo">
         <img
           className="contact-bg"
@@ -182,6 +266,7 @@ function Contact() {
           alt="Surfboard shaping studio at night"
         />
         <div className="contact-shade" />
+        <Wordmark />
         <div className="contact-content">
           <h2>Interested and want to have a chat?</h2>
           <form
@@ -191,7 +276,12 @@ function Contact() {
           >
             <label>
               <span className="sr-only">Your email</span>
-              <input name="email" type="email" placeholder="@" required />
+              <input
+                name="email"
+                type="email"
+                placeholder="your email"
+                required
+              />
             </label>
             <label>
               <span className="sr-only">Your message</span>
