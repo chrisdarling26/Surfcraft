@@ -166,7 +166,15 @@ function Process() {
               <p>
                 Find a design of a board you’d like, maybe a friend’s
                 <br />
-                board or inspiration from Magicseaweed or Boardporn
+                board or inspiration from Magicseaweed or{" "}
+                <a
+                  href="https://www.instagram.com/boardporn/?hl=en"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2"
+                >
+                  Boardporn
+                </a>
               </p>
               <p>You start cutting the foam, from rocker to rails</p>
               <p>Choose your colours, bottom and deck. Add wood if you want</p>
@@ -194,7 +202,7 @@ function Process() {
             <h3>How much?</h3>
             <p>Materials is €150-250, depending on what you go for</p>
             <p>
-              €20/hr after that, with an option to buy{" "}
+              €25/hr after that, with an option to buy{" "}
               <a
                 href="https://seatrees.org/blogs/in-the-news/biodiversity-biodiversity-credits-defined"
                 target="_blank"

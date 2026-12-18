@@ -349,7 +349,7 @@
 }
 
 .price p + p {
-  margin-top: 8px;
+  margin-top: 16px;
 }
 
 .price a {
@@ -739,9 +739,13 @@
 
   .process-note {
     right: 8%;
-    bottom: 130px;
+    bottom: 380px;
     width: 84%;
     font-size: 0.75rem;
+  }
+
+  .process-cta {
+    bottom: 213px;
   }
 
   .gallery-header {
