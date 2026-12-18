@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react"
 
 const asset = (name: string) => `/assets/${name}`
 const locationUrl = "https://www.google.com/maps/search/?api=1&query=Dublin%2C+Ireland"
+const facebookDmUrl = "https://m.me/surfservices"
 
 const homeLinks = [
   { label: "How’s it work?", href: "#process" },
@@ -138,8 +139,13 @@ function Home() {
             <img src={asset("2bf65.svg")} alt="" />
           </span>
         </a>
-        <a className="email-link" href="mailto:ask@surfcraft.ie">
-          ask@surfcraft.ie
+        <a
+          className="email-link min-h-11 content-center text-sm!"
+          href={facebookDmUrl}
+          target="_blank"
+          rel="noreferrer"
+        >
+          DM me on Facebook
         </a>
       </div>
     </section>
@@ -291,7 +297,7 @@ function Contact() {
           </form>
           <a
             className="facebook-link"
-            href="https://m.me/surfservices"
+            href={facebookDmUrl}
             target="_blank"
             rel="noreferrer"
           >
