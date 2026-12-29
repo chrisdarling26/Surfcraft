@@ -284,7 +284,7 @@ function Contact() {
         <div className="contact-content">
           <h2>Interested and want to have a chat?</h2>
           <form
-            action="mailto:ask@surfcraft.ie"
+            action="mailto:chris.darling@gmail.com"
             method="post"
             encType="text/plain"
           >
